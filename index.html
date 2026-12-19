@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Garvit — @garvithuyaar | Motion, Code & Orion Shop</title>
+  <title>GARVIT — @garvithuyaar | Motion, Code & Orion Shop</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -120,7 +120,6 @@
       }
     }
 
-    /* Subtle noise grain overlay for motion graphics feel */
     .grain {
       position: fixed;
       inset: 0;
@@ -143,7 +142,7 @@
       gap: 10px;
       padding: 10px 20px;
       border-radius: var(--radius-pill);
-      background: rgba(30, 4, 12, 0.82);
+      background: rgba(30, 4, 12, 0.86);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(255, 80, 115, 0.35);
@@ -180,7 +179,7 @@
       100% { opacity: 0; transform: translate(-50%, -50%) scale(3.2); }
     }
 
-    /* Navigation bar */
+    /* Navigation bar — GARVIT strictly centered */
     .nav-wrap {
       position: sticky;
       top: 16px;
@@ -191,15 +190,14 @@
     }
 
     .nav-pill {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      justify-content: space-between;
-      gap: 24px;
       width: 100%;
       max-width: 1060px;
-      padding: 10px 16px 10px 22px;
+      padding: 12px 22px;
       border-radius: var(--radius-pill);
-      background: rgba(24, 3, 9, 0.62);
+      background: rgba(24, 3, 9, 0.64);
       backdrop-filter: blur(22px) saturate(160%);
       -webkit-backdrop-filter: blur(22px) saturate(160%);
       border: 1px solid var(--glass-border);
@@ -207,21 +205,59 @@
       transition: transform 0.45s var(--jelly-ease);
     }
 
-    .nav-brand {
+    .nav-group {
       display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-group-left {
+      justify-content: flex-start;
+    }
+
+    .nav-group-right {
+      justify-content: flex-end;
+    }
+
+    .nav-group a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 8px 15px;
+      border-radius: var(--radius-pill);
+      transition: color 0.25s ease, background 0.3s ease, transform 0.4s var(--jelly-ease);
+    }
+
+    .nav-group a:hover {
+      color: #fff;
+      background: rgba(255, 30, 77, 0.22);
+      transform: scale(1.08);
+    }
+
+    .nav-brand-center {
+      grid-column: 2;
+      justify-self: center;
+      display: inline-flex;
       align-items: center;
       gap: 10px;
       text-decoration: none;
-      color: var(--text-main);
+      color: #fff;
       font-family: 'Syne', sans-serif;
       font-weight: 800;
-      font-size: 1.08rem;
-      letter-spacing: -0.02em;
+      font-size: 1.28rem;
+      letter-spacing: 0.08em;
+      transition: transform 0.45s var(--jelly-ease);
+    }
+
+    .nav-brand-center:hover {
+      transform: scale(1.08);
     }
 
     .nav-dot {
-      width: 11px;
-      height: 11px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       background: var(--accent);
       box-shadow: 0 0 14px var(--accent);
@@ -232,49 +268,6 @@
       0%, 100% { transform: scale(1); }
       45% { transform: scale(1.38, 0.82); }
       70% { transform: scale(0.88, 1.2); }
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--text-muted);
-      font-size: 0.88rem;
-      font-weight: 700;
-      padding: 8px 15px;
-      border-radius: var(--radius-pill);
-      transition: color 0.25s ease, background 0.3s ease, transform 0.4s var(--jelly-ease);
-    }
-
-    .nav-links a:hover {
-      color: #fff;
-      background: rgba(255, 30, 77, 0.22);
-      transform: scale(1.08);
-    }
-
-    .nav-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
-      color: #fff;
-      font-size: 0.85rem;
-      font-weight: 800;
-      padding: 10px 18px;
-      border-radius: var(--radius-pill);
-      background: linear-gradient(135deg, #ff2252, #9e0726);
-      box-shadow: 0 8px 22px rgba(255, 30, 77, 0.38), inset 0 2px 3px rgba(255, 255, 255, 0.32);
-      transition: transform 0.45s var(--jelly-ease), box-shadow 0.35s ease;
-    }
-
-    .nav-cta:hover {
-      transform: scale(1.08) translateY(-2px);
-      box-shadow: 0 14px 28px rgba(255, 30, 77, 0.52), inset 0 2px 4px rgba(255, 255, 255, 0.4);
     }
 
     /* Main container */
@@ -304,7 +297,6 @@
       transition: transform 0.52s var(--jelly-ease), border-color 0.35s ease, box-shadow 0.4s ease;
     }
 
-    /* Glossy jelly shine strip */
     .jelly-card::before {
       content: "";
       position: absolute;
@@ -346,30 +338,13 @@
       padding: 28px 0 46px;
     }
 
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 8px 16px;
-      border-radius: var(--radius-pill);
-      background: rgba(255, 30, 77, 0.14);
-      border: 1px solid rgba(255, 92, 128, 0.34);
-      color: #ff9ab0;
-      font-size: 0.8rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      margin-bottom: 20px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
-    }
-
     .hero-title {
       font-family: 'Syne', 'Bricolage Grotesque', sans-serif;
       font-weight: 800;
       font-size: clamp(3rem, 7vw, 5.4rem);
       line-height: 0.92;
       letter-spacing: -0.045em;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     .hero-title .line {
@@ -389,42 +364,13 @@
       line-height: 1.65;
       color: var(--text-muted);
       max-width: 530px;
-      margin-bottom: 28px;
+      margin-bottom: 32px;
       font-weight: 500;
     }
 
     .hero-sub strong {
       color: #fff;
       font-weight: 800;
-    }
-
-    .hero-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 30px;
-    }
-
-    .jelly-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 17px;
-      border-radius: var(--radius-pill);
-      background: rgba(45, 7, 17, 0.65);
-      border: 1px solid rgba(255, 100, 130, 0.25);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 8px 18px rgba(0, 0, 0, 0.3);
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: #ffe6ec;
-      cursor: pointer;
-      transition: transform 0.45s var(--jelly-ease), background 0.3s ease, border-color 0.3s ease;
-    }
-
-    .jelly-pill:hover {
-      transform: scale(1.09) translateY(-3px);
-      background: rgba(255, 30, 77, 0.24);
-      border-color: rgba(255, 92, 128, 0.55);
     }
 
     .hero-actions {
@@ -478,7 +424,7 @@
       border-color: rgba(255, 92, 128, 0.6);
     }
 
-    /* DISCORD API PROFILE FRAME (Thin Smooth Bordered Discord Frame) */
+    /* DISCORD API PROFILE FRAME (Thin Smooth Bordered Frame) */
     .discord-frame-outer {
       padding: 1.5px;
       border-radius: 26px;
@@ -497,7 +443,7 @@
     }
 
     .discord-card {
-      background: linear-gradient(180deg, rgba(22, 4, 10, 0.92) 0%, rgba(13, 2, 6, 0.96) 100%);
+      background: linear-gradient(180deg, rgba(18, 3, 8, 0.94) 0%, rgba(11, 2, 5, 0.98) 100%);
       backdrop-filter: blur(26px);
       -webkit-backdrop-filter: blur(26px);
       border-radius: 24.5px;
@@ -505,40 +451,32 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
+    /* Pure black banner when no Nitro banner exists; full Nitro image/GIF when available */
     .discord-banner {
       position: relative;
-      height: 148px;
+      height: 152px;
       width: 100%;
-      background: linear-gradient(125deg, #4b0516 0%, #990a2b 48%, #26030b 100%);
-      background-size: cover;
-      background-position: center;
+      background-color: #000000;
       overflow: hidden;
     }
 
-    .discord-banner::after {
+    .discord-banner-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .discord-banner.has-banner .discord-banner-img {
+      display: block;
+    }
+
+    .discord-banner.has-banner::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(10, 1, 4, 0.05) 35%, rgba(18, 3, 8, 0.72) 100%);
-    }
-
-    .discord-api-tag {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      z-index: 2;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
-      border-radius: var(--radius-pill);
-      background: rgba(12, 2, 5, 0.72);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 110, 140, 0.32);
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: #ffd5df;
-      letter-spacing: 0.04em;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0) 50%, rgba(11, 2, 5, 0.55) 100%);
+      pointer-events: none;
     }
 
     .discord-body {
@@ -562,9 +500,9 @@
       height: 96px;
       border-radius: 50%;
       padding: 4px;
-      background: #140308;
+      background: #100206;
       border: 1.5px solid rgba(255, 92, 128, 0.55);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7);
       transition: transform 0.5s var(--jelly-ease);
     }
 
@@ -578,17 +516,29 @@
       border-radius: 50%;
       object-fit: cover;
       display: block;
-      background: #2b050f;
+      background: #000000;
+    }
+
+    .discord-avatar-deco {
+      position: absolute;
+      inset: -10px;
+      width: calc(100% + 20px);
+      height: calc(100% + 20px);
+      object-fit: contain;
+      pointer-events: none;
+      display: none;
+      z-index: 2;
     }
 
     .discord-status-dot {
       position: absolute;
       bottom: 4px;
       right: 4px;
+      z-index: 3;
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      border: 4px solid #140308;
+      border: 4px solid #100206;
       background: #23a55a;
       box-shadow: 0 0 10px rgba(35, 165, 90, 0.6);
     }
@@ -596,19 +546,6 @@
     .discord-status-dot.dnd { background: #f23f43; box-shadow: 0 0 10px rgba(242, 63, 67, 0.7); }
     .discord-status-dot.idle { background: #f0b232; box-shadow: 0 0 10px rgba(240, 178, 50, 0.6); }
     .discord-status-dot.offline { background: #80848e; box-shadow: none; }
-
-    .discord-badge-strip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 12px;
-      background: rgba(255, 30, 77, 0.14);
-      border: 1px solid rgba(255, 100, 132, 0.25);
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: #ffadc0;
-    }
 
     /* Inner Discord username thin smooth frame */
     .discord-info-box {
@@ -747,7 +684,7 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* Section Headings (BIG BOLD MOTION STYLE) */
+    /* Section Headings */
     .section {
       margin-bottom: 84px;
     }
@@ -786,19 +723,6 @@
       color: var(--accent-soft);
     }
 
-    .swipe-hint-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      border-radius: var(--radius-pill);
-      background: rgba(255, 30, 77, 0.14);
-      border: 1px solid rgba(255, 92, 128, 0.28);
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #ffc2d0;
-    }
-
     /* About Bento Grid */
     .about-grid {
       display: grid;
@@ -808,6 +732,9 @@
 
     .about-card {
       padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
     .about-big-quote {
@@ -823,7 +750,6 @@
       color: var(--text-muted);
       font-size: 0.98rem;
       line-height: 1.72;
-      margin-bottom: 22px;
     }
 
     .stat-stack {
@@ -842,9 +768,9 @@
 
     .stat-num {
       font-family: 'Syne', sans-serif;
-      font-size: clamp(2.4rem, 4vw, 3.2rem);
+      font-size: clamp(2.1rem, 3.6vw, 2.8rem);
       font-weight: 800;
-      line-height: 1;
+      line-height: 1.05;
       background: linear-gradient(135deg, #fff, #ff527a);
       -webkit-background-clip: text;
       background-clip: text;
@@ -858,7 +784,7 @@
       color: var(--text-muted);
     }
 
-    /* Interactive Swipeable Motion Deck (Skills & Craft) */
+    /* Interactive Swipeable Motion Deck */
     .swipe-deck-controls {
       display: flex;
       align-items: center;
@@ -1189,8 +1115,18 @@
         grid-template-columns: 1fr;
       }
 
-      .nav-links {
+      .nav-pill {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        padding: 13px 20px;
+      }
+
+      .nav-group {
         display: none;
+      }
+
+      .nav-brand-center {
+        grid-column: 1;
       }
 
       .skill-slide {
@@ -1233,27 +1169,23 @@
     <span id="swipeToastText">Jelly Motion Triggered</span>
   </div>
 
-  <!-- Navigation -->
+  <!-- Navigation — GARVIT Centered at Top -->
   <div class="nav-wrap">
     <nav class="nav-pill" id="navPill">
-      <a href="#top" class="nav-brand">
-        <span class="nav-dot"></span>
-        <span>GARVIT.</span>
-      </a>
-      <ul class="nav-links">
+      <ul class="nav-group nav-group-left">
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
+      </ul>
+
+      <a href="#top" class="nav-brand-center" data-jelly>
+        <span class="nav-dot"></span>
+        <span>GARVIT</span>
+      </a>
+
+      <ul class="nav-group nav-group-right">
         <li><a href="#orion">Orion Shop</a></li>
         <li><a href="#socials">Socials</a></li>
       </ul>
-      <a href="https://orionshop.xyz" target="_blank" rel="noopener noreferrer" class="nav-cta">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
-          <path d="M3 6h18"></path>
-          <path d="M16 10a4 4 0 0 1-8 0"></path>
-        </svg>
-        <span>Orion Shop</span>
-      </a>
     </nav>
   </div>
 
@@ -1261,48 +1193,14 @@
     <!-- HERO SECTION -->
     <section class="hero">
       <div class="reveal in-view">
-        <div class="hero-eyebrow">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
-          </svg>
-          <span>Age 15 &bull; Developer &bull; Motion Editor</span>
-        </div>
-
         <h1 class="hero-title">
           <span class="line">HI, I'M</span>
           <span class="line gradient-text">GARVIT.</span>
         </h1>
 
         <p class="hero-sub">
-          Building sharp <strong>Discord Bots in Python &amp; Lua</strong>, smooth <strong>Alight Motion</strong> edits, full-stack code in <strong>C#, Node.js &amp; Kotlin</strong>, and running <strong>orionshop.xyz</strong> for Discord digital products.
+          Age <strong>15</strong>, based in <strong>India</strong>, born on <strong>28 December 2011</strong>. Building sharp <strong>Discord Bots in Python &amp; Lua</strong>, smooth <strong>Alight Motion</strong> edits, full-stack code in <strong>C#, Node.js &amp; Kotlin</strong>, and running <strong>orionshop.xyz</strong>.
         </p>
-
-        <div class="hero-badges">
-          <span class="jelly-pill" data-jelly>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ff5c80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="23 7 16 12 23 17 23 7"></polygon>
-              <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
-            </svg>
-            Alight Motion
-          </span>
-          <span class="jelly-pill" data-jelly>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ff5c80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="16 18 22 12 16 6"></polyline>
-              <polyline points="8 6 2 12 8 18"></polyline>
-            </svg>
-            Python &bull; Lua &bull; C# &bull; Node.js &bull; Kotlin
-          </span>
-          <span class="jelly-pill" data-jelly>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ff5c80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="11" width="18" height="10" rx="2"></rect>
-              <circle cx="12" cy="5" r="2"></circle>
-              <path d="M12 7v4"></path>
-              <line x1="8" y1="16" x2="8" y2="16"></line>
-              <line x1="16" y1="16" x2="16" y2="16"></line>
-            </svg>
-            Discord Bot Architect
-          </span>
-        </div>
 
         <div class="hero-actions">
           <a href="#socials" class="btn-jelly btn-primary" data-jelly>
@@ -1323,16 +1221,11 @@
         </div>
       </div>
 
-      <!-- DISCORD API LIVE LOGO & BANNER PROFILE FRAME -->
+      <!-- DISCORD API LIVE NITRO PFP & BANNER PROFILE FRAME -->
       <div class="discord-frame-outer reveal in-view" id="discordProfileCard" data-jelly>
         <div class="discord-card">
           <div class="discord-banner" id="discordBanner">
-            <div class="discord-api-tag">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
-              </svg>
-              <span id="discordApiState">Discord Live API</span>
-            </div>
+            <img id="discordBannerImg" class="discord-banner-img" alt="Garvit Discord Banner" />
           </div>
 
           <div class="discord-body">
@@ -1342,16 +1235,10 @@
                   id="discordAvatar"
                   class="discord-avatar-img"
                   alt="Garvit Discord Avatar"
-                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff1e4d'/%3E%3Cstop offset='100%25' stop-color='%233d0312'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' fill='url(%23g)'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' fill='%23ffffff' font-family='sans-serif' font-weight='800' font-size='54'%3EG%3C/text%3E%3C/svg%3E"
+                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff1e4d'/%3E%3Cstop offset='100%25' stop-color='%23180207'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' fill='url(%23g)'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' fill='%23ffffff' font-family='sans-serif' font-weight='800' font-size='54'%3EG%3C/text%3E%3C/svg%3E"
                 />
+                <img id="discordAvatarDeco" class="discord-avatar-deco" alt="" aria-hidden="true" />
                 <span class="discord-status-dot" id="discordStatusDot" title="Discord Status"></span>
-              </div>
-
-              <div class="discord-badge-strip">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                </svg>
-                <span>Orion Founder</span>
               </div>
             </div>
 
@@ -1366,12 +1253,12 @@
 
               <div class="discord-meta-grid">
                 <div class="discord-meta-item">
-                  <div class="discord-meta-label">Age</div>
-                  <div class="discord-meta-val">15 Years Old</div>
+                  <div class="discord-meta-label">Location</div>
+                  <div class="discord-meta-val">India</div>
                 </div>
                 <div class="discord-meta-item">
-                  <div class="discord-meta-label">Shop Domain</div>
-                  <div class="discord-meta-val">orionshop.xyz</div>
+                  <div class="discord-meta-label">Born</div>
+                  <div class="discord-meta-val">28 Dec 2011</div>
                 </div>
               </div>
 
@@ -1394,13 +1281,13 @@
         <span class="marquee-item outline">PYTHON BOTS</span>
         <span class="marquee-item">LUA SCRIPTS</span>
         <span class="marquee-item outline">C# &bull; NODE.JS &bull; KOTLIN</span>
-        <span class="marquee-item">ORIONSHOP.XYZ</span>
+        <span class="marquee-item">INDIA &bull; 28 DEC 2011</span>
         <span class="marquee-item outline">@GARVITHUYAAR</span>
         <span class="marquee-item">ALIGHT MOTION</span>
         <span class="marquee-item outline">PYTHON BOTS</span>
         <span class="marquee-item">LUA SCRIPTS</span>
         <span class="marquee-item outline">C# &bull; NODE.JS &bull; KOTLIN</span>
-        <span class="marquee-item">ORIONSHOP.XYZ</span>
+        <span class="marquee-item">INDIA &bull; 28 DEC 2011</span>
         <span class="marquee-item outline">@GARVITHUYAAR</span>
       </div>
     </div>
@@ -1418,39 +1305,26 @@
           </div>
           <h2 class="section-title">YOUNG BUILDER.<br /><span>BOLD MOTION.</span></h2>
         </div>
-        <div class="swipe-hint-pill">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 8L22 12L18 16"></path>
-            <path d="M2 12H22"></path>
-          </svg>
-          <span>Swipe anywhere for jelly motion</span>
-        </div>
       </div>
 
       <div class="about-grid">
         <div class="jelly-card about-card reveal" data-jelly>
           <p class="about-big-quote">
-            I'm Garvit — a 15-year-old coder, Discord bot developer, Alight Motion editor, and founder of Orion Shop.
+            I'm Garvit from India — born on 28 December 2011, age 15, building bots, code, edits, and Orion Shop.
           </p>
           <p class="about-text">
-            I mix clean engineering with motion graphics energy. Whether I'm scripting high-speed Discord bots in Python and Lua, coding tools across C#, Node.js, and Kotlin, or crafting beat-synced edits in Alight Motion, I focus on making things look sharp and run smooth.
+            I mix clean engineering with motion graphics energy. Whether I'm scripting high-speed Discord bots in Python and Lua, coding across C#, Node.js, and Kotlin, or crafting beat-synced edits in Alight Motion, I focus on making things look sharp and run smooth.
           </p>
-          <div class="tag-row">
-            <span class="tech-chip">Age 15</span>
-            <span class="tech-chip">Bot Automation</span>
-            <span class="tech-chip">Motion Graphics</span>
-            <span class="tech-chip">Digital Commerce</span>
-          </div>
         </div>
 
         <div class="stat-stack">
           <div class="jelly-card stat-box reveal" data-jelly>
-            <div class="stat-num">5+</div>
-            <div class="stat-label">Core Languages &amp; Tools (Python, Lua, C#, Node.js, Kotlin, Alight Motion)</div>
+            <div class="stat-num">INDIA</div>
+            <div class="stat-label">Home Base &bull; Born 28 December 2011</div>
           </div>
           <div class="jelly-card stat-box reveal" data-jelly>
-            <div class="stat-num">24/7</div>
-            <div class="stat-label">Discord Shop &amp; Bot Ecosystem via orionshop.xyz</div>
+            <div class="stat-num">5+</div>
+            <div class="stat-label">Languages &amp; Tools (Python, Lua, C#, Node.js, Kotlin, Alight Motion)</div>
           </div>
         </div>
       </div>
@@ -1784,7 +1658,7 @@
   </main>
 
   <footer>
-    Crafted for <strong>Garvit (@garvithuyaar)</strong> &bull; Powered by Orion Shop &amp; Live Discord Profile API
+    Crafted for <strong>GARVIT (@garvithuyaar)</strong> &bull; India &bull; Born 28 December 2011
   </footer>
 
   <script>
@@ -1792,104 +1666,163 @@
       const DISCORD_USER_ID = "746047395477061833";
 
       /* =========================================================
-         1. DISCORD LIVE PROFILE API (Avatar, Banner, Status, Name)
+         1. DISCORD LIVE PROFILE API (Nitro Animated PFP + Banner)
+            - Forces .gif for animated Nitro hashes (a_...)
+            - Pure black banner (#000000) when no Nitro banner exists
       ========================================================= */
       const avatarEl = document.getElementById("discordAvatar");
-      const bannerEl = document.getElementById("discordBanner");
+      const avatarDecoEl = document.getElementById("discordAvatarDeco");
+      const bannerBoxEl = document.getElementById("discordBanner");
+      const bannerImgEl = document.getElementById("discordBannerImg");
       const displayNameEl = document.getElementById("discordDisplayName");
       const handleEl = document.getElementById("discordHandle");
       const statusDotEl = document.getElementById("discordStatusDot");
-      const apiStateEl = document.getElementById("discordApiState");
       const activityTextEl = document.getElementById("discordActivityText");
 
-      function applyAvatar(id, hash) {
-        if (!hash) return;
-        const ext = hash.startsWith("a_") ? "gif" : "png";
-        avatarEl.src = `https://cdn.discordapp.com/avatars/${id}/${hash}.${ext}?size=256`;
+      let avatarApplied = false;
+      let bannerApplied = false;
+
+      function extractHash(val) {
+        if (!val || typeof val !== "string") return null;
+        if (!val.startsWith("http")) return val;
+        const clean = val.split("?")[0];
+        const parts = clean.split("/");
+        const last = parts[parts.length - 1];
+        return last ? last.replace(/\.(png|jpg|jpeg|webp|gif)$/i, "") : null;
       }
 
-      function applyBanner(id, bannerHash, bannerColor) {
-        if (bannerHash) {
-          const ext = bannerHash.startsWith("a_") ? "gif" : "png";
-          const url = `https://cdn.discordapp.com/banners/${id}/${bannerHash}.${ext}?size=600`;
-          bannerEl.style.backgroundImage = `url("${url}")`;
-        } else if (bannerColor) {
-          bannerEl.style.background = `linear-gradient(135deg, ${bannerColor}, #29030c)`;
+      function applyNitroAvatar(hashOrUrl, isAnimatedFlag) {
+        if (!hashOrUrl || avatarApplied) return;
+        const hash = extractHash(hashOrUrl);
+        if (!hash) return;
+
+        const isAnimated = Boolean(isAnimatedFlag) || hash.startsWith("a_");
+        const primaryUrl = `https://cdn.discordapp.com/avatars/${DISCORD_USER_ID}/${hash}.${isAnimated ? "gif" : "png"}?size=512`;
+        const fallbackUrl = `https://cdn.discordapp.com/avatars/${DISCORD_USER_ID}/${hash}.webp?size=512`;
+
+        avatarEl.onerror = () => {
+          if (avatarEl.dataset.triedFallback !== "1") {
+            avatarEl.dataset.triedFallback = "1";
+            avatarEl.src = fallbackUrl;
+          }
+        };
+        avatarEl.src = primaryUrl;
+        avatarApplied = true;
+      }
+
+      function applyAvatarDecoration(asset) {
+        if (!asset) return;
+        avatarDecoEl.src = `https://cdn.discordapp.com/avatar-decoration-presets/${asset}.png?size=240&passthrough=true`;
+        avatarDecoEl.onload = () => {
+          avatarDecoEl.style.display = "block";
+        };
+      }
+
+      function applyNitroBanner(hashOrUrl, isAnimatedFlag) {
+        if (!hashOrUrl || bannerApplied) return;
+        const hash = extractHash(hashOrUrl);
+        if (!hash) return;
+
+        const isAnimated = Boolean(isAnimatedFlag) || hash.startsWith("a_");
+        const primaryUrl = `https://cdn.discordapp.com/banners/${DISCORD_USER_ID}/${hash}.${isAnimated ? "gif" : "png"}?size=1024`;
+        const fallbackUrl = `https://cdn.discordapp.com/banners/${DISCORD_USER_ID}/${hash}.png?size=1024`;
+
+        bannerImgEl.onload = () => {
+          bannerBoxEl.classList.add("has-banner");
+        };
+        bannerImgEl.onerror = () => {
+          if (bannerImgEl.dataset.triedFallback !== "1") {
+            bannerImgEl.dataset.triedFallback = "1";
+            bannerImgEl.src = fallbackUrl;
+          } else {
+            bannerBoxEl.classList.remove("has-banner");
+            bannerBoxEl.style.backgroundColor = "#000000";
+          }
+        };
+        bannerImgEl.src = primaryUrl;
+        bannerApplied = true;
+      }
+
+      async function fetchJsonSafe(url) {
+        try {
+          const res = await fetch(url, { mode: "cors" });
+          if (!res.ok) return null;
+          return await res.json();
+        } catch (e) {
+          return null;
         }
       }
 
       async function loadDiscordProfile() {
-        let loaded = false;
+        const [lookupData, dcdnData, japiData, lanyardData] = await Promise.all([
+          fetchJsonSafe(`https://discordlookup.mesalytic.moe/v1/user/${DISCORD_USER_ID}`),
+          fetchJsonSafe(`https://dcdn.dstn.to/profile/${DISCORD_USER_ID}`),
+          fetchJsonSafe(`https://japi.rest/discord/v1/user/${DISCORD_USER_ID}`),
+          fetchJsonSafe(`https://api.lanyard.rest/v1/users/${DISCORD_USER_ID}`)
+        ]);
 
-        // Primary: dcdn.dstn.to (returns avatar, banner, global_name, username)
-        try {
-          const res = await fetch(`https://dcdn.dstn.to/profile/${DISCORD_USER_ID}`);
-          if (res.ok) {
-            const data = await res.json();
-            const u = data.user || data;
-            if (u) {
-              if (u.avatar) applyAvatar(DISCORD_USER_ID, u.avatar);
-              const bannerHash = u.banner || (data.user_profile && data.user_profile.banner);
-              const bannerColor = u.banner_color || (data.user_profile && data.user_profile.accent_color ? "#" + data.user_profile.accent_color.toString(16).padStart(6, "0") : null);
-              applyBanner(DISCORD_USER_ID, bannerHash, bannerColor);
-              if (u.global_name) displayNameEl.textContent = u.global_name;
-              if (u.username) handleEl.textContent = `@${u.username}`;
-              apiStateEl.textContent = "Discord API Synced";
-              loaded = true;
-            }
+        if (lookupData && lookupData.id) {
+          if (lookupData.global_name) displayNameEl.textContent = lookupData.global_name;
+          if (lookupData.username) handleEl.textContent = `@${lookupData.username}`;
+          if (lookupData.avatar) {
+            applyNitroAvatar(lookupData.avatar.id || lookupData.avatar.link, lookupData.avatar.is_animated);
           }
-        } catch (err) {
-          // Fallback to next provider
-        }
-
-        // Secondary: discordlookup API for banner/avatar fallback
-        if (!loaded) {
-          try {
-            const res = await fetch(`https://discordlookup.mesalytic.moe/v1/user/${DISCORD_USER_ID}`);
-            if (res.ok) {
-              const u = await res.json();
-              if (u.avatar && u.avatar.link) avatarEl.src = `${u.avatar.link}?size=256`;
-              if (u.banner && u.banner.link) {
-                bannerEl.style.backgroundImage = `url("${u.banner.link}?size=600")`;
-              } else if (u.banner && u.banner.color) {
-                bannerEl.style.background = `linear-gradient(135deg, ${u.banner.color}, #29030c)`;
-              }
-              if (u.global_name) displayNameEl.textContent = u.global_name;
-              if (u.username) handleEl.textContent = `@${u.username}`;
-              apiStateEl.textContent = "Discord API Synced";
-              loaded = true;
-            }
-          } catch (err) {
-            // Continue to Lanyard
+          if (lookupData.avatar_decoration && lookupData.avatar_decoration.asset) {
+            applyAvatarDecoration(lookupData.avatar_decoration.asset);
+          }
+          if (lookupData.banner && (lookupData.banner.id || lookupData.banner.link)) {
+            applyNitroBanner(lookupData.banner.id || lookupData.banner.link, lookupData.banner.is_animated);
           }
         }
 
-        // Live Presence & Custom Status via Lanyard API (if user is in Lanyard)
-        try {
-          const res = await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_USER_ID}`);
-          if (res.ok) {
-            const payload = await res.json();
-            if (payload.success && payload.data) {
-              const d = payload.data;
-              if (!loaded && d.discord_user) {
-                if (d.discord_user.avatar) applyAvatar(DISCORD_USER_ID, d.discord_user.avatar);
-                if (d.discord_user.global_name) displayNameEl.textContent = d.discord_user.global_name;
-                if (d.discord_user.username) handleEl.textContent = `@${d.discord_user.username}`;
-              }
-              if (d.discord_status) {
-                statusDotEl.className = `discord-status-dot ${d.discord_status}`;
-              }
-              if (d.activities && d.activities.length > 0) {
-                const act = d.activities.find(a => a.type === 4) || d.activities[0];
-                if (act && (act.state || act.name)) {
-                  activityTextEl.textContent = act.state ? `${act.name !== "Custom Status" ? act.name + " — " : ""}${act.state}` : act.name;
-                }
-              }
-              apiStateEl.textContent = "Discord Live";
+        if (dcdnData) {
+          const u = dcdnData.user || dcdnData;
+          if (u && (u.username || u.avatar || u.banner)) {
+            if (u.global_name) displayNameEl.textContent = u.global_name;
+            if (u.username) handleEl.textContent = `@${u.username}`;
+            if (u.avatar) applyNitroAvatar(u.avatar, false);
+            if (u.avatar_decoration_data && u.avatar_decoration_data.asset) {
+              applyAvatarDecoration(u.avatar_decoration_data.asset);
+            }
+            const bHash = u.banner || (dcdnData.user_profile && dcdnData.user_profile.banner);
+            if (bHash) applyNitroBanner(bHash, false);
+          }
+        }
+
+        if (japiData && japiData.data) {
+          const u = japiData.data;
+          if (u.global_name) displayNameEl.textContent = u.global_name;
+          if (u.username) handleEl.textContent = `@${u.username}`;
+          if (u.avatar || u.avatarURL) applyNitroAvatar(u.avatar || u.avatarURL, false);
+          if (u.banner || u.bannerURL) applyNitroBanner(u.banner || u.bannerURL, false);
+        }
+
+        if (lanyardData && lanyardData.success && lanyardData.data) {
+          const d = lanyardData.data;
+          if (d.discord_user) {
+            if (d.discord_user.global_name) displayNameEl.textContent = d.discord_user.global_name;
+            if (d.discord_user.username) handleEl.textContent = `@${d.discord_user.username}`;
+            if (d.discord_user.avatar) applyNitroAvatar(d.discord_user.avatar, false);
+            if (d.discord_user.avatar_decoration_data && d.discord_user.avatar_decoration_data.asset) {
+              applyAvatarDecoration(d.discord_user.avatar_decoration_data.asset);
             }
           }
-        } catch (err) {
-          // Keep default clean display
+          if (d.discord_status) {
+            statusDotEl.className = `discord-status-dot ${d.discord_status}`;
+          }
+          if (d.activities && d.activities.length > 0) {
+            const act = d.activities.find((a) => a.type === 4) || d.activities[0];
+            if (act && (act.state || act.name)) {
+              activityTextEl.textContent = act.state
+                ? `${act.name && act.name !== "Custom Status" ? act.name + " — " : ""}${act.state}`
+                : act.name;
+            }
+          }
+        }
+
+        if (!bannerApplied) {
+          bannerBoxEl.classList.remove("has-banner");
+          bannerBoxEl.style.backgroundColor = "#000000";
         }
       }
 
@@ -1948,7 +1881,6 @@
       let lastScrollY = window.scrollY;
       let scrollBounceTimer = null;
 
-      // Scroll-velocity jelly stretch on cards & sections
       window.addEventListener("scroll", () => {
         const nowY = window.scrollY;
         const delta = nowY - lastScrollY;
@@ -1963,7 +1895,6 @@
         }, 120);
       }, { passive: true });
 
-      // Global touch swipe burst + jelly reaction
       let lastSparkTime = 0;
       window.addEventListener("touchstart", (e) => {
         if (!e.touches[0]) return;
@@ -2055,7 +1986,6 @@
       prevBtn.addEventListener("click", () => goToSlide(currentIndex - 1, true));
       nextBtn.addEventListener("click", () => goToSlide(currentIndex + 1, true));
 
-      // Pointer drag/swipe on deck
       viewport.addEventListener("pointerdown", (e) => {
         isDragging = true;
         dragStartX = e.clientX;
