@@ -1,0 +1,2112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Garvit — @garvithuyaar | Motion, Code & Orion Shop</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-void: #050102;
+      --bg-deep: #120206;
+      --bg-crimson: #2a040d;
+      --bg-wine: #470615;
+      --accent: #ff1e4d;
+      --accent-soft: #ff5c80;
+      --accent-dark: #9e0b2b;
+      --glass: rgba(34, 6, 14, 0.48);
+      --glass-strong: rgba(48, 8, 19, 0.66);
+      --glass-border: rgba(255, 110, 140, 0.22);
+      --glass-highlight: rgba(255, 225, 232, 0.18);
+      --text-main: #fff5f7;
+      --text-muted: #d4a7b2;
+      --jelly-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --smooth-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --radius-lg: 30px;
+      --radius-md: 22px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(168, 12, 46, 0.38) 0%, transparent 45%),
+        radial-gradient(circle at 88% 25%, rgba(120, 6, 30, 0.36) 0%, transparent 48%),
+        radial-gradient(circle at 50% 82%, rgba(190, 14, 52, 0.26) 0%, transparent 55%),
+        linear-gradient(155deg, #040102 0%, #130206 38%, #28040d 72%, #0a0104 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      position: relative;
+      touch-action: pan-y;
+    }
+
+    /* Ambient floating jelly blobs */
+    .ambient-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 44% 56% 62% 38% / 46% 40% 60% 54%;
+      filter: blur(75px);
+      opacity: 0.45;
+      will-change: transform, border-radius;
+      animation: morphFloat 14s ease-in-out infinite alternate;
+    }
+
+    .blob-1 {
+      width: 440px;
+      height: 440px;
+      top: -110px;
+      left: -100px;
+      background: radial-gradient(circle, #c80e37, #4a0414);
+    }
+
+    .blob-2 {
+      width: 390px;
+      height: 390px;
+      top: 42%;
+      right: -130px;
+      background: radial-gradient(circle, #ff2454, #5c0619);
+      animation-delay: -5s;
+      animation-duration: 18s;
+    }
+
+    .blob-3 {
+      width: 460px;
+      height: 460px;
+      bottom: -140px;
+      left: 22%;
+      background: radial-gradient(circle, #8c0725, #29020b);
+      animation-delay: -9s;
+      animation-duration: 16s;
+    }
+
+    @keyframes morphFloat {
+      0% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+        border-radius: 44% 56% 62% 38% / 46% 40% 60% 54%;
+      }
+      50% {
+        transform: translate(35px, -30px) scale(1.12) rotate(18deg);
+        border-radius: 58% 42% 40% 60% / 55% 62% 38% 45%;
+      }
+      100% {
+        transform: translate(-25px, 35px) scale(0.95) rotate(-14deg);
+        border-radius: 38% 62% 55% 45% / 60% 38% 62% 40%;
+      }
+    }
+
+    /* Subtle noise grain overlay for motion graphics feel */
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.7) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Swipe ripple & indicator */
+    .swipe-toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px) scale(0.8);
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      background: rgba(30, 4, 12, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 80, 115, 0.35);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.55s var(--jelly-ease), opacity 0.35s ease;
+    }
+
+    .swipe-toast.show {
+      transform: translateX(-50%) translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    .swipe-spark {
+      position: fixed;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 80;
+      background: radial-gradient(circle, rgba(255, 92, 128, 0.95), rgba(255, 30, 77, 0));
+      transform: translate(-50%, -50%) scale(0.4);
+      animation: sparkFade 0.65s var(--jelly-ease) forwards;
+    }
+
+    @keyframes sparkFade {
+      0% { opacity: 0.9; transform: translate(-50%, -50%) scale(0.4); }
+      55% { opacity: 0.6; transform: translate(-50%, -50%) scale(2.4); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(3.2); }
+    }
+
+    /* Navigation bar */
+    .nav-wrap {
+      position: sticky;
+      top: 16px;
+      z-index: 50;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+    }
+
+    .nav-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      width: 100%;
+      max-width: 1060px;
+      padding: 10px 16px 10px 22px;
+      border-radius: var(--radius-pill);
+      background: rgba(24, 3, 9, 0.62);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 var(--glass-highlight);
+      transition: transform 0.45s var(--jelly-ease);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 14px var(--accent);
+      animation: jellyPulse 2.2s var(--jelly-ease) infinite;
+    }
+
+    @keyframes jellyPulse {
+      0%, 100% { transform: scale(1); }
+      45% { transform: scale(1.38, 0.82); }
+      70% { transform: scale(0.88, 1.2); }
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 8px 15px;
+      border-radius: var(--radius-pill);
+      transition: color 0.25s ease, background 0.3s ease, transform 0.4s var(--jelly-ease);
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+      background: rgba(255, 30, 77, 0.22);
+      transform: scale(1.08);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, #ff2252, #9e0726);
+      box-shadow: 0 8px 22px rgba(255, 30, 77, 0.38), inset 0 2px 3px rgba(255, 255, 255, 0.32);
+      transition: transform 0.45s var(--jelly-ease), box-shadow 0.35s ease;
+    }
+
+    .nav-cta:hover {
+      transform: scale(1.08) translateY(-2px);
+      box-shadow: 0 14px 28px rgba(255, 30, 77, 0.52), inset 0 2px 4px rgba(255, 255, 255, 0.4);
+    }
+
+    /* Main container */
+    main {
+      position: relative;
+      z-index: 5;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 20px 96px;
+      will-change: transform;
+      transition: transform 0.5s var(--jelly-ease);
+    }
+
+    /* Reusable Jelly Glass Card */
+    .jelly-card {
+      position: relative;
+      background: linear-gradient(150deg, rgba(56, 9, 22, 0.56) 0%, rgba(20, 3, 8, 0.72) 100%);
+      backdrop-filter: blur(24px) saturate(165%);
+      -webkit-backdrop-filter: blur(24px) saturate(165%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.5),
+        inset 0 1.5px 0 rgba(255, 215, 225, 0.2),
+        inset 0 -10px 24px rgba(158, 11, 43, 0.14);
+      overflow: hidden;
+      transition: transform 0.52s var(--jelly-ease), border-color 0.35s ease, box-shadow 0.4s ease;
+    }
+
+    /* Glossy jelly shine strip */
+    .jelly-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 8%;
+      right: 8%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255, 210, 222, 0.55), transparent);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .jelly-card:hover {
+      border-color: rgba(255, 92, 128, 0.46);
+      box-shadow:
+        0 26px 60px rgba(160, 8, 42, 0.28),
+        0 12px 30px rgba(0, 0, 0, 0.55),
+        inset 0 1.5px 0 rgba(255, 230, 238, 0.32);
+    }
+
+    .jelly-squish {
+      animation: jellySquish 0.62s var(--jelly-ease);
+    }
+
+    @keyframes jellySquish {
+      0% { transform: scale(1, 1); }
+      28% { transform: scale(1.06, 0.93); }
+      52% { transform: scale(0.96, 1.05); }
+      76% { transform: scale(1.02, 0.985); }
+      100% { transform: scale(1, 1); }
+    }
+
+    /* Hero section */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+      padding: 28px 0 46px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 30, 77, 0.14);
+      border: 1px solid rgba(255, 92, 128, 0.34);
+      color: #ff9ab0;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 20px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .hero-title {
+      font-family: 'Syne', 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: clamp(3rem, 7vw, 5.4rem);
+      line-height: 0.92;
+      letter-spacing: -0.045em;
+      margin-bottom: 20px;
+    }
+
+    .hero-title .line {
+      display: block;
+    }
+
+    .gradient-text {
+      background: linear-gradient(125deg, #ffffff 10%, #ff9ab0 45%, #ff1e4d 85%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 8px 26px rgba(255, 30, 77, 0.32));
+    }
+
+    .hero-sub {
+      font-size: 1.08rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+      max-width: 530px;
+      margin-bottom: 28px;
+      font-weight: 500;
+    }
+
+    .hero-sub strong {
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .jelly-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 17px;
+      border-radius: var(--radius-pill);
+      background: rgba(45, 7, 17, 0.65);
+      border: 1px solid rgba(255, 100, 130, 0.25);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 8px 18px rgba(0, 0, 0, 0.3);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #ffe6ec;
+      cursor: pointer;
+      transition: transform 0.45s var(--jelly-ease), background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .jelly-pill:hover {
+      transform: scale(1.09) translateY(-3px);
+      background: rgba(255, 30, 77, 0.24);
+      border-color: rgba(255, 92, 128, 0.55);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-jelly {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 28px;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.5s var(--jelly-ease), box-shadow 0.35s ease;
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, #ff2a58 0%, #c80c34 55%, #820520 100%);
+      box-shadow:
+        0 14px 32px rgba(255, 30, 77, 0.42),
+        inset 0 2px 4px rgba(255, 255, 255, 0.38),
+        inset 0 -4px 10px rgba(80, 0, 20, 0.45);
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.07, 0.95) translateY(-3px);
+      box-shadow: 0 20px 38px rgba(255, 30, 77, 0.56), inset 0 2px 5px rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-glass {
+      color: #fff;
+      background: rgba(48, 8, 19, 0.58);
+      border: 1px solid rgba(255, 110, 140, 0.34);
+      backdrop-filter: blur(16px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 12px 26px rgba(0, 0, 0, 0.36);
+    }
+
+    .btn-glass:hover {
+      transform: scale(1.06) translateY(-3px);
+      background: rgba(255, 30, 77, 0.22);
+      border-color: rgba(255, 92, 128, 0.6);
+    }
+
+    /* DISCORD API PROFILE FRAME (Thin Smooth Bordered Discord Frame) */
+    .discord-frame-outer {
+      padding: 1.5px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(255, 92, 128, 0.65), rgba(140, 12, 42, 0.32), rgba(255, 180, 196, 0.45));
+      box-shadow:
+        0 26px 65px rgba(0, 0, 0, 0.62),
+        0 0 42px rgba(255, 30, 77, 0.22);
+      transition: transform 0.55s var(--jelly-ease), box-shadow 0.4s ease;
+    }
+
+    .discord-frame-outer:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow:
+        0 32px 75px rgba(0, 0, 0, 0.68),
+        0 0 58px rgba(255, 30, 77, 0.35);
+    }
+
+    .discord-card {
+      background: linear-gradient(180deg, rgba(22, 4, 10, 0.92) 0%, rgba(13, 2, 6, 0.96) 100%);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border-radius: 24.5px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .discord-banner {
+      position: relative;
+      height: 148px;
+      width: 100%;
+      background: linear-gradient(125deg, #4b0516 0%, #990a2b 48%, #26030b 100%);
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+    }
+
+    .discord-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10, 1, 4, 0.05) 35%, rgba(18, 3, 8, 0.72) 100%);
+    }
+
+    .discord-api-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: rgba(12, 2, 5, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 110, 140, 0.32);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #ffd5df;
+      letter-spacing: 0.04em;
+    }
+
+    .discord-body {
+      position: relative;
+      padding: 0 22px 22px;
+    }
+
+    .discord-avatar-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-top: -50px;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .discord-avatar-ring {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      padding: 4px;
+      background: #140308;
+      border: 1.5px solid rgba(255, 92, 128, 0.55);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+      transition: transform 0.5s var(--jelly-ease);
+    }
+
+    .discord-avatar-ring:hover {
+      transform: scale(1.09) rotate(-4deg);
+    }
+
+    .discord-avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: #2b050f;
+    }
+
+    .discord-status-dot {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 4px solid #140308;
+      background: #23a55a;
+      box-shadow: 0 0 10px rgba(35, 165, 90, 0.6);
+    }
+
+    .discord-status-dot.dnd { background: #f23f43; box-shadow: 0 0 10px rgba(242, 63, 67, 0.7); }
+    .discord-status-dot.idle { background: #f0b232; box-shadow: 0 0 10px rgba(240, 178, 50, 0.6); }
+    .discord-status-dot.offline { background: #80848e; box-shadow: none; }
+
+    .discord-badge-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: rgba(255, 30, 77, 0.14);
+      border: 1px solid rgba(255, 100, 132, 0.25);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #ffadc0;
+    }
+
+    /* Inner Discord username thin smooth frame */
+    .discord-info-box {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(34, 6, 14, 0.58);
+      border: 1px solid rgba(255, 120, 150, 0.2);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .discord-display-name {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.48rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.15;
+    }
+
+    .discord-handle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 120, 150, 0.14);
+    }
+
+    .discord-handle {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ff8aa4;
+    }
+
+    .discord-uid {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: rgba(0, 0, 0, 0.35);
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 110, 140, 0.16);
+      cursor: pointer;
+      transition: transform 0.35s var(--jelly-ease), color 0.25s ease;
+    }
+
+    .discord-uid:hover {
+      color: #fff;
+      transform: scale(1.06);
+    }
+
+    .discord-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .discord-meta-item {
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(12, 2, 5, 0.45);
+      border: 1px solid rgba(255, 110, 140, 0.12);
+    }
+
+    .discord-meta-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #ff7e9b;
+      margin-bottom: 3px;
+    }
+
+    .discord-meta-val {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .discord-activity {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255, 30, 77, 0.1);
+      border: 1px solid rgba(255, 92, 128, 0.22);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: #ffe3ea;
+    }
+
+    /* Kinetic Marquee Ribbon */
+    .marquee-wrap {
+      margin: 26px 0 68px;
+      overflow: hidden;
+      padding: 14px 0;
+      border-top: 1px solid rgba(255, 92, 128, 0.22);
+      border-bottom: 1px solid rgba(255, 92, 128, 0.22);
+      background: linear-gradient(90deg, rgba(16, 2, 6, 0.7), rgba(74, 6, 24, 0.42), rgba(16, 2, 6, 0.7));
+      backdrop-filter: blur(12px);
+      transform: rotate(-1.2deg) scale(1.03);
+      border-radius: 18px;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 34px;
+      animation: kineticMarquee 22s linear infinite;
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.3rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .marquee-item.outline {
+      color: transparent;
+      -webkit-text-stroke: 1.2px rgba(255, 130, 158, 0.82);
+    }
+
+    @keyframes kineticMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Section Headings (BIG BOLD MOTION STYLE) */
+    .section {
+      margin-bottom: 84px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #ff6b8d;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: 'Syne', 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.15rem, 5vw, 3.6rem);
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      color: #fff;
+    }
+
+    .section-title span {
+      color: var(--accent-soft);
+    }
+
+    .swipe-hint-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 30, 77, 0.14);
+      border: 1px solid rgba(255, 92, 128, 0.28);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #ffc2d0;
+    }
+
+    /* About Bento Grid */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 20px;
+    }
+
+    .about-card {
+      padding: 32px;
+    }
+
+    .about-big-quote {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1.24;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .about-text {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      line-height: 1.72;
+      margin-bottom: 22px;
+    }
+
+    .stat-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .stat-box {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      flex: 1;
+    }
+
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.4rem, 4vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1;
+      background: linear-gradient(135deg, #fff, #ff527a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Interactive Swipeable Motion Deck (Skills & Craft) */
+    .swipe-deck-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .deck-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 100, 130, 0.34);
+      background: rgba(45, 7, 17, 0.68);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(14px);
+      transition: transform 0.45s var(--jelly-ease), background 0.3s ease;
+    }
+
+    .deck-btn:hover {
+      transform: scale(1.14);
+      background: rgba(255, 30, 77, 0.42);
+    }
+
+    .swipe-viewport {
+      overflow: hidden;
+      padding: 12px 2px 24px;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .swipe-viewport:active {
+      cursor: grabbing;
+    }
+
+    .swipe-track {
+      display: flex;
+      gap: 20px;
+      transition: transform 0.62s var(--jelly-ease);
+      will-change: transform;
+    }
+
+    .skill-slide {
+      flex: 0 0 calc(50% - 10px);
+      min-width: 310px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .skill-icon-box {
+      width: 58px;
+      height: 58px;
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, rgba(255, 30, 77, 0.34), rgba(110, 6, 30, 0.55));
+      border: 1px solid rgba(255, 120, 150, 0.38);
+      box-shadow: 0 12px 26px rgba(255, 30, 77, 0.24), inset 0 2px 3px rgba(255, 255, 255, 0.26);
+      color: #fff;
+      transition: transform 0.5s var(--jelly-ease);
+    }
+
+    .skill-slide:hover .skill-icon-box {
+      transform: scale(1.12) rotate(-6deg);
+    }
+
+    .skill-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+
+    .skill-desc {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tech-chip {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 30, 77, 0.16);
+      border: 1px solid rgba(255, 110, 140, 0.28);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #ffd9e2;
+      transition: transform 0.4s var(--jelly-ease), background 0.25s ease;
+    }
+
+    .tech-chip:hover {
+      transform: scale(1.1) translateY(-2px);
+      background: rgba(255, 30, 77, 0.38);
+    }
+
+    .deck-dots {
+      display: flex;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 8px;
+    }
+
+    .deck-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 130, 160, 0.25);
+      border: none;
+      cursor: pointer;
+      transition: width 0.45s var(--jelly-ease), background 0.3s ease;
+    }
+
+    .deck-dot.active {
+      width: 34px;
+      background: var(--accent);
+      box-shadow: 0 0 14px rgba(255, 30, 77, 0.65);
+    }
+
+    /* Orion Shop Spotlight Banner */
+    .orion-card {
+      padding: 38px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(255, 30, 77, 0.28) 0%, transparent 52%),
+        linear-gradient(145deg, rgba(64, 7, 22, 0.72) 0%, rgba(18, 2, 7, 0.84) 100%);
+    }
+
+    .orion-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 4.6vw, 3.2rem);
+      font-weight: 800;
+      line-height: 0.98;
+      margin: 10px 0 14px;
+    }
+
+    .orion-perks {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .perk-tile {
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(15, 2, 6, 0.56);
+      border: 1px solid rgba(255, 110, 140, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.45s var(--jelly-ease), border-color 0.3s ease;
+    }
+
+    .perk-tile:hover {
+      transform: translateY(-4px) scale(1.04);
+      border-color: rgba(255, 92, 128, 0.52);
+    }
+
+    .perk-tile strong {
+      font-size: 0.95rem;
+      color: #fff;
+    }
+
+    .perk-tile span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* SOCIALS SECTION — STRICT 3-LINE LAYOUT */
+    .socials-3lines {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .social-line {
+      display: grid;
+      gap: 16px;
+    }
+
+    .social-line.two-col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .social-line.one-col {
+      grid-template-columns: 1fr;
+    }
+
+    .social-pill-card {
+      text-decoration: none;
+      color: var(--text-main);
+      padding: 22px 26px;
+      border-radius: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: linear-gradient(145deg, rgba(52, 8, 20, 0.62), rgba(19, 3, 8, 0.76));
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 110, 140, 0.24);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.44), inset 0 1.5px 0 rgba(255, 220, 230, 0.18);
+      transition: transform 0.5s var(--jelly-ease), border-color 0.3s ease, box-shadow 0.35s ease, background 0.35s ease;
+    }
+
+    .social-pill-card:hover {
+      transform: scale(1.03, 0.97) translateY(-4px);
+      border-color: rgba(255, 92, 128, 0.6);
+      background: linear-gradient(145deg, rgba(96, 10, 32, 0.74), rgba(28, 4, 11, 0.86));
+      box-shadow: 0 22px 46px rgba(255, 30, 77, 0.25), inset 0 1.5px 0 rgba(255, 235, 240, 0.32);
+    }
+
+    .social-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .social-icon-bubble {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      border-radius: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(140deg, rgba(255, 30, 77, 0.36), rgba(92, 5, 26, 0.7));
+      border: 1px solid rgba(255, 130, 158, 0.35);
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.25);
+      color: #fff;
+      transition: transform 0.45s var(--jelly-ease);
+    }
+
+    .social-pill-card:hover .social-icon-bubble {
+      transform: scale(1.12) rotate(8deg);
+    }
+
+    .social-name {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .social-handle {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      color: #ff9bb2;
+      margin-top: 3px;
+      word-break: break-all;
+    }
+
+    .social-arrow {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 30, 77, 0.16);
+      border: 1px solid rgba(255, 110, 140, 0.28);
+      color: #fff;
+      transition: transform 0.45s var(--jelly-ease), background 0.3s ease;
+    }
+
+    .social-pill-card:hover .social-arrow {
+      transform: translateX(4px) scale(1.12);
+      background: var(--accent);
+    }
+
+    .social-featured {
+      background: linear-gradient(125deg, rgba(145, 10, 42, 0.72) 0%, rgba(44, 5, 16, 0.82) 55%, rgba(255, 30, 77, 0.34) 100%);
+      border-color: rgba(255, 92, 128, 0.45);
+    }
+
+    /* Scroll / Swipe Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(44px) scale(0.92);
+      transition: opacity 0.65s ease, transform 0.85s var(--jelly-ease);
+      will-change: transform, opacity;
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      padding: 26px 20px 46px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(255, 92, 128, 0.14);
+    }
+
+    footer strong {
+      color: #fff;
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .hero,
+      .about-grid,
+      .orion-card {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .skill-slide {
+        flex: 0 0 86%;
+        min-width: 270px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .social-line.two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .about-card,
+      .orion-card,
+      .skill-slide {
+        padding: 24px;
+      }
+
+      .orion-perks {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient floating jelly blobs -->
+  <div class="ambient-stage" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Swipe feedback pill -->
+  <div class="swipe-toast" id="swipeToast" role="status" aria-live="polite">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff5c80" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+    </svg>
+    <span id="swipeToastText">Jelly Motion Triggered</span>
+  </div>
+
+  <!-- Navigation -->
+  <div class="nav-wrap">
+    <nav class="nav-pill" id="navPill">
+      <a href="#top" class="nav-brand">
+        <span class="nav-dot"></span>
+        <span>GARVIT.</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#orion">Orion Shop</a></li>
+        <li><a href="#socials">Socials</a></li>
+      </ul>
+      <a href="https://orionshop.xyz" target="_blank" rel="noopener noreferrer" class="nav-cta">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+          <path d="M3 6h18"></path>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span>Orion Shop</span>
+      </a>
+    </nav>
+  </div>
+
+  <main id="top">
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="reveal in-view">
+        <div class="hero-eyebrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
+          </svg>
+          <span>Age 15 &bull; Developer &bull; Motion Editor</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="line">HI, I'M</span>
+          <span class="line gradient-text">GARVIT.</span>
+        </h1>
+
+        <p class="hero-sub">
+          Building sharp <strong>Discord Bots in Python &amp; Lua</strong>, smooth <strong>Alight Motion</strong> edits, full-stack code in <strong>C#, Node.js &amp; Kotlin</strong>, and running <strong>orionshop.xyz</strong> for Discord digital products.
+        </p>
+
+        <div class="hero-badges">
+          <span class="jelly-pill" data-jelly>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ff5c80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="23 7 16 12 23 17 23 7"></polygon>
+              <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+            </svg>
+            Alight Motion
+          </span>
+          <span class="jelly-pill" data-jelly>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ff5c80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+            Python &bull; Lua &bull; C# &bull; Node.js &bull; Kotlin
+          </span>
+          <span class="jelly-pill" data-jelly>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ff5c80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+              <circle cx="12" cy="5" r="2"></circle>
+              <path d="M12 7v4"></path>
+              <line x1="8" y1="16" x2="8" y2="16"></line>
+              <line x1="16" y1="16" x2="16" y2="16"></line>
+            </svg>
+            Discord Bot Architect
+          </span>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#socials" class="btn-jelly btn-primary" data-jelly>
+            <span>Connect With Me</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </a>
+          <a href="https://orionshop.xyz" target="_blank" rel="noopener noreferrer" class="btn-jelly btn-glass" data-jelly>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span>Visit orionshop.xyz</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- DISCORD API LIVE LOGO & BANNER PROFILE FRAME -->
+      <div class="discord-frame-outer reveal in-view" id="discordProfileCard" data-jelly>
+        <div class="discord-card">
+          <div class="discord-banner" id="discordBanner">
+            <div class="discord-api-tag">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
+              </svg>
+              <span id="discordApiState">Discord Live API</span>
+            </div>
+          </div>
+
+          <div class="discord-body">
+            <div class="discord-avatar-row">
+              <div class="discord-avatar-ring">
+                <img
+                  id="discordAvatar"
+                  class="discord-avatar-img"
+                  alt="Garvit Discord Avatar"
+                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff1e4d'/%3E%3Cstop offset='100%25' stop-color='%233d0312'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' fill='url(%23g)'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' fill='%23ffffff' font-family='sans-serif' font-weight='800' font-size='54'%3EG%3C/text%3E%3C/svg%3E"
+                />
+                <span class="discord-status-dot" id="discordStatusDot" title="Discord Status"></span>
+              </div>
+
+              <div class="discord-badge-strip">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                <span>Orion Founder</span>
+              </div>
+            </div>
+
+            <div class="discord-info-box">
+              <div class="discord-display-name" id="discordDisplayName">Garvit</div>
+              <div class="discord-handle-row">
+                <span class="discord-handle" id="discordHandle">@garvithuyaar</span>
+                <button class="discord-uid" id="copyUidBtn" type="button" title="Copy Discord User ID">
+                  ID: 746047395477061833
+                </button>
+              </div>
+
+              <div class="discord-meta-grid">
+                <div class="discord-meta-item">
+                  <div class="discord-meta-label">Age</div>
+                  <div class="discord-meta-val">15 Years Old</div>
+                </div>
+                <div class="discord-meta-item">
+                  <div class="discord-meta-label">Shop Domain</div>
+                  <div class="discord-meta-val">orionshop.xyz</div>
+                </div>
+              </div>
+
+              <div class="discord-activity" id="discordActivityBox">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff5c80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                </svg>
+                <span id="discordActivityText">Building Python &amp; Lua Bots &bull; Alight Motion</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KINETIC MOTION GRAPHICS MARQUEE -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item">ALIGHT MOTION</span>
+        <span class="marquee-item outline">PYTHON BOTS</span>
+        <span class="marquee-item">LUA SCRIPTS</span>
+        <span class="marquee-item outline">C# &bull; NODE.JS &bull; KOTLIN</span>
+        <span class="marquee-item">ORIONSHOP.XYZ</span>
+        <span class="marquee-item outline">@GARVITHUYAAR</span>
+        <span class="marquee-item">ALIGHT MOTION</span>
+        <span class="marquee-item outline">PYTHON BOTS</span>
+        <span class="marquee-item">LUA SCRIPTS</span>
+        <span class="marquee-item outline">C# &bull; NODE.JS &bull; KOTLIN</span>
+        <span class="marquee-item">ORIONSHOP.XYZ</span>
+        <span class="marquee-item outline">@GARVITHUYAAR</span>
+      </div>
+    </div>
+
+    <!-- ABOUT ME SECTION -->
+    <section class="section" id="about">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>About Me</span>
+          </div>
+          <h2 class="section-title">YOUNG BUILDER.<br /><span>BOLD MOTION.</span></h2>
+        </div>
+        <div class="swipe-hint-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8L22 12L18 16"></path>
+            <path d="M2 12H22"></path>
+          </svg>
+          <span>Swipe anywhere for jelly motion</span>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="jelly-card about-card reveal" data-jelly>
+          <p class="about-big-quote">
+            I'm Garvit — a 15-year-old coder, Discord bot developer, Alight Motion editor, and founder of Orion Shop.
+          </p>
+          <p class="about-text">
+            I mix clean engineering with motion graphics energy. Whether I'm scripting high-speed Discord bots in Python and Lua, coding tools across C#, Node.js, and Kotlin, or crafting beat-synced edits in Alight Motion, I focus on making things look sharp and run smooth.
+          </p>
+          <div class="tag-row">
+            <span class="tech-chip">Age 15</span>
+            <span class="tech-chip">Bot Automation</span>
+            <span class="tech-chip">Motion Graphics</span>
+            <span class="tech-chip">Digital Commerce</span>
+          </div>
+        </div>
+
+        <div class="stat-stack">
+          <div class="jelly-card stat-box reveal" data-jelly>
+            <div class="stat-num">5+</div>
+            <div class="stat-label">Core Languages &amp; Tools (Python, Lua, C#, Node.js, Kotlin, Alight Motion)</div>
+          </div>
+          <div class="jelly-card stat-box reveal" data-jelly>
+            <div class="stat-num">24/7</div>
+            <div class="stat-label">Discord Shop &amp; Bot Ecosystem via orionshop.xyz</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SWIPE-TRIGGERED SKILLS & EXPERIENCE DECK -->
+    <section class="section" id="skills">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            <span>Skills &amp; Experience</span>
+          </div>
+          <h2 class="section-title">SWIPE THROUGH<br /><span>MY CRAFT.</span></h2>
+        </div>
+
+        <div class="swipe-deck-controls">
+          <button class="deck-btn" id="prevSlide" type="button" aria-label="Previous Skill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <button class="deck-btn" id="nextSlide" type="button" aria-label="Next Skill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="swipe-viewport reveal" id="skillViewport">
+        <div class="swipe-track" id="skillTrack">
+          <!-- Slide 1: Discord Bots -->
+          <article class="jelly-card skill-slide" data-jelly>
+            <div>
+              <div class="skill-icon-box">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+                  <circle cx="12" cy="5" r="2"></circle>
+                  <path d="M12 7v4"></path>
+                  <line x1="8" y1="16" x2="8.01" y2="16"></line>
+                  <line x1="16" y1="16" x2="16.01" y2="16"></line>
+                </svg>
+              </div>
+              <h3 class="skill-title" style="margin-top:18px;">DISCORD BOTS</h3>
+              <p class="skill-desc">
+                Deep hands-on experience building custom Discord bots — ticket systems, shop automation, moderation, slash commands, embeds, and custom API integrations.
+              </p>
+            </div>
+            <div class="tag-row">
+              <span class="tech-chip">Python (discord.py)</span>
+              <span class="tech-chip">Lua</span>
+              <span class="tech-chip">Automation</span>
+            </div>
+          </article>
+
+          <!-- Slide 2: Editing -->
+          <article class="jelly-card skill-slide" data-jelly>
+            <div>
+              <div class="skill-icon-box">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+                  <line x1="7" y1="2" x2="7" y2="22"></line>
+                  <line x1="17" y1="2" x2="17" y2="22"></line>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <line x1="2" y1="7" x2="7" y2="7"></line>
+                  <line x1="2" y1="17" x2="7" y2="17"></line>
+                  <line x1="17" y1="17" x2="22" y2="17"></line>
+                  <line x1="17" y1="7" x2="22" y2="7"></line>
+                </svg>
+              </div>
+              <h3 class="skill-title" style="margin-top:18px;">MOTION EDITING</h3>
+              <p class="skill-desc">
+                Fluid keyframe graphs, snappy shakes, typography motion graphics, velocity edits, and clean visual transitions crafted in Alight Motion.
+              </p>
+            </div>
+            <div class="tag-row">
+              <span class="tech-chip">Alight Motion</span>
+              <span class="tech-chip">Keyframe Graphs</span>
+              <span class="tech-chip">Motion GFX</span>
+            </div>
+          </article>
+
+          <!-- Slide 3: Multi-Language Coding -->
+          <article class="jelly-card skill-slide" data-jelly>
+            <div>
+              <div class="skill-icon-box">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <h3 class="skill-title" style="margin-top:18px;">MULTI-STACK CODE</h3>
+              <p class="skill-desc">
+                Versatile programming across desktop, mobile, and backend stacks — shipping scripts, APIs, apps, and utilities cleanly.
+              </p>
+            </div>
+            <div class="tag-row">
+              <span class="tech-chip">C#</span>
+              <span class="tech-chip">Python</span>
+              <span class="tech-chip">Node.js</span>
+              <span class="tech-chip">Kotlin</span>
+              <span class="tech-chip">Lua</span>
+            </div>
+          </article>
+
+          <!-- Slide 4: Discord Shop -->
+          <article class="jelly-card skill-slide" data-jelly>
+            <div>
+              <div class="skill-icon-box">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                  <path d="M3 6h18"></path>
+                  <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+              </div>
+              <h3 class="skill-title" style="margin-top:18px;">DIGITAL STOREFRONT</h3>
+              <p class="skill-desc">
+                Owner &amp; operator of Orion Shop, a trusted Discord digital reselling hub providing Server Boosts, Nitro, and Discord digital items.
+              </p>
+            </div>
+            <div class="tag-row">
+              <span class="tech-chip">orionshop.xyz</span>
+              <span class="tech-chip">Server Boosts</span>
+              <span class="tech-chip">Nitro</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="deck-dots" id="deckDots" aria-label="Skill slides navigation"></div>
+    </section>
+
+    <!-- ORION SHOP SPOTLIGHT -->
+    <section class="section" id="orion">
+      <div class="jelly-card orion-card reveal" data-jelly>
+        <div>
+          <div class="section-kicker">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+            </svg>
+            <span>My Reselling Business</span>
+          </div>
+          <h2 class="orion-title">ORION SHOP.</h2>
+          <p class="about-text" style="margin-bottom:24px;">
+            My dedicated Discord digital products shop offering fast delivery on Server Boosts, Discord Nitro, and digital upgrades — backed by our active Discord community server.
+          </p>
+          <div class="hero-actions">
+            <a href="https://orionshop.xyz" target="_blank" rel="noopener noreferrer" class="btn-jelly btn-primary" data-jelly>
+              <span>Open orionshop.xyz</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+            <a href="https://discord.gg/orionshop" target="_blank" rel="noopener noreferrer" class="btn-jelly btn-glass" data-jelly>
+              <span>Join Shop Server</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="orion-perks">
+          <div class="perk-tile">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff5c80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            <strong>Server Boosts</strong>
+            <span>Level up Discord servers cleanly</span>
+          </div>
+          <div class="perk-tile">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff5c80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 3h12l4 6-10 13L2 9Z"></path>
+            </svg>
+            <strong>Discord Nitro</strong>
+            <span>Digital perks &amp; subscriptions</span>
+          </div>
+          <div class="perk-tile">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff5c80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <strong>Fast Fulfilment</strong>
+            <span>Automated bot &amp; ticket support</span>
+          </div>
+          <div class="perk-tile">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff5c80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            <strong>Verified Hub</strong>
+            <span>discord.gg/orionshop</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOCIALS IN SEPARATE 3-LINE SECTION -->
+    <section class="section" id="socials">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+            <span>Direct Links</span>
+          </div>
+          <h2 class="section-title">FIND ME<br /><span>EVERYWHERE.</span></h2>
+        </div>
+      </div>
+
+      <div class="socials-3lines">
+        <!-- LINE 1: Discord & Instagram -->
+        <div class="social-line two-col reveal">
+          <a href="https://discord.com/users/746047395477061833" target="_blank" rel="noopener noreferrer" class="social-pill-card" data-jelly>
+            <div class="social-left">
+              <div class="social-icon-bubble">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
+                </svg>
+              </div>
+              <div>
+                <div class="social-name">Discord Profile</div>
+                <div class="social-handle">@garvithuyaar</div>
+              </div>
+            </div>
+            <div class="social-arrow">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </div>
+          </a>
+
+          <a href="https://instagram.com/garvithuyaar" target="_blank" rel="noopener noreferrer" class="social-pill-card" data-jelly>
+            <div class="social-left">
+              <div class="social-icon-bubble">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </div>
+              <div>
+                <div class="social-name">Instagram</div>
+                <div class="social-handle">@garvithuyaar</div>
+              </div>
+            </div>
+            <div class="social-arrow">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </div>
+          </a>
+        </div>
+
+        <!-- LINE 2: Gmail & Discord Shop Server -->
+        <div class="social-line two-col reveal">
+          <a href="mailto:mrteddy949@gmail.com" class="social-pill-card" data-jelly>
+            <div class="social-left">
+              <div class="social-icon-bubble">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </div>
+              <div>
+                <div class="social-name">Gmail</div>
+                <div class="social-handle">mrteddy949@gmail.com</div>
+              </div>
+            </div>
+            <div class="social-arrow">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </div>
+          </a>
+
+          <a href="https://discord.gg/orionshop" target="_blank" rel="noopener noreferrer" class="social-pill-card" data-jelly>
+            <div class="social-left">
+              <div class="social-icon-bubble">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                  <path d="M3 6h18"></path>
+                  <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+              </div>
+              <div>
+                <div class="social-name">Discord Shop Server</div>
+                <div class="social-handle">discord.gg/orionshop</div>
+              </div>
+            </div>
+            <div class="social-arrow">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </div>
+          </a>
+        </div>
+
+        <!-- LINE 3: Official Website -->
+        <div class="social-line one-col reveal">
+          <a href="https://orionshop.xyz" target="_blank" rel="noopener noreferrer" class="social-pill-card social-featured" data-jelly>
+            <div class="social-left">
+              <div class="social-icon-bubble">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+              </div>
+              <div>
+                <div class="social-name">Official Website — Orion Shop</div>
+                <div class="social-handle">https://orionshop.xyz</div>
+              </div>
+            </div>
+            <div class="social-arrow">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Crafted for <strong>Garvit (@garvithuyaar)</strong> &bull; Powered by Orion Shop &amp; Live Discord Profile API
+  </footer>
+
+  <script>
+    (function () {
+      const DISCORD_USER_ID = "746047395477061833";
+
+      /* =========================================================
+         1. DISCORD LIVE PROFILE API (Avatar, Banner, Status, Name)
+      ========================================================= */
+      const avatarEl = document.getElementById("discordAvatar");
+      const bannerEl = document.getElementById("discordBanner");
+      const displayNameEl = document.getElementById("discordDisplayName");
+      const handleEl = document.getElementById("discordHandle");
+      const statusDotEl = document.getElementById("discordStatusDot");
+      const apiStateEl = document.getElementById("discordApiState");
+      const activityTextEl = document.getElementById("discordActivityText");
+
+      function applyAvatar(id, hash) {
+        if (!hash) return;
+        const ext = hash.startsWith("a_") ? "gif" : "png";
+        avatarEl.src = `https://cdn.discordapp.com/avatars/${id}/${hash}.${ext}?size=256`;
+      }
+
+      function applyBanner(id, bannerHash, bannerColor) {
+        if (bannerHash) {
+          const ext = bannerHash.startsWith("a_") ? "gif" : "png";
+          const url = `https://cdn.discordapp.com/banners/${id}/${bannerHash}.${ext}?size=600`;
+          bannerEl.style.backgroundImage = `url("${url}")`;
+        } else if (bannerColor) {
+          bannerEl.style.background = `linear-gradient(135deg, ${bannerColor}, #29030c)`;
+        }
+      }
+
+      async function loadDiscordProfile() {
+        let loaded = false;
+
+        // Primary: dcdn.dstn.to (returns avatar, banner, global_name, username)
+        try {
+          const res = await fetch(`https://dcdn.dstn.to/profile/${DISCORD_USER_ID}`);
+          if (res.ok) {
+            const data = await res.json();
+            const u = data.user || data;
+            if (u) {
+              if (u.avatar) applyAvatar(DISCORD_USER_ID, u.avatar);
+              const bannerHash = u.banner || (data.user_profile && data.user_profile.banner);
+              const bannerColor = u.banner_color || (data.user_profile && data.user_profile.accent_color ? "#" + data.user_profile.accent_color.toString(16).padStart(6, "0") : null);
+              applyBanner(DISCORD_USER_ID, bannerHash, bannerColor);
+              if (u.global_name) displayNameEl.textContent = u.global_name;
+              if (u.username) handleEl.textContent = `@${u.username}`;
+              apiStateEl.textContent = "Discord API Synced";
+              loaded = true;
+            }
+          }
+        } catch (err) {
+          // Fallback to next provider
+        }
+
+        // Secondary: discordlookup API for banner/avatar fallback
+        if (!loaded) {
+          try {
+            const res = await fetch(`https://discordlookup.mesalytic.moe/v1/user/${DISCORD_USER_ID}`);
+            if (res.ok) {
+              const u = await res.json();
+              if (u.avatar && u.avatar.link) avatarEl.src = `${u.avatar.link}?size=256`;
+              if (u.banner && u.banner.link) {
+                bannerEl.style.backgroundImage = `url("${u.banner.link}?size=600")`;
+              } else if (u.banner && u.banner.color) {
+                bannerEl.style.background = `linear-gradient(135deg, ${u.banner.color}, #29030c)`;
+              }
+              if (u.global_name) displayNameEl.textContent = u.global_name;
+              if (u.username) handleEl.textContent = `@${u.username}`;
+              apiStateEl.textContent = "Discord API Synced";
+              loaded = true;
+            }
+          } catch (err) {
+            // Continue to Lanyard
+          }
+        }
+
+        // Live Presence & Custom Status via Lanyard API (if user is in Lanyard)
+        try {
+          const res = await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_USER_ID}`);
+          if (res.ok) {
+            const payload = await res.json();
+            if (payload.success && payload.data) {
+              const d = payload.data;
+              if (!loaded && d.discord_user) {
+                if (d.discord_user.avatar) applyAvatar(DISCORD_USER_ID, d.discord_user.avatar);
+                if (d.discord_user.global_name) displayNameEl.textContent = d.discord_user.global_name;
+                if (d.discord_user.username) handleEl.textContent = `@${d.discord_user.username}`;
+              }
+              if (d.discord_status) {
+                statusDotEl.className = `discord-status-dot ${d.discord_status}`;
+              }
+              if (d.activities && d.activities.length > 0) {
+                const act = d.activities.find(a => a.type === 4) || d.activities[0];
+                if (act && (act.state || act.name)) {
+                  activityTextEl.textContent = act.state ? `${act.name !== "Custom Status" ? act.name + " — " : ""}${act.state}` : act.name;
+                }
+              }
+              apiStateEl.textContent = "Discord Live";
+            }
+          }
+        } catch (err) {
+          // Keep default clean display
+        }
+      }
+
+      loadDiscordProfile();
+
+      // Copy User ID button with jelly feedback
+      const copyUidBtn = document.getElementById("copyUidBtn");
+      copyUidBtn.addEventListener("click", () => {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(DISCORD_USER_ID).catch(() => {});
+        }
+        copyUidBtn.textContent = "Copied ID!";
+        showToast("Copied Discord ID: 746047395477061833");
+        setTimeout(() => {
+          copyUidBtn.textContent = `ID: ${DISCORD_USER_ID}`;
+        }, 1800);
+      });
+
+      /* =========================================================
+         2. JELLY SQUISH ON CLICK / TAP & TOAST FEEDBACK
+      ========================================================= */
+      const toastEl = document.getElementById("swipeToast");
+      const toastText = document.getElementById("swipeToastText");
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1600);
+      }
+
+      document.querySelectorAll("[data-jelly]").forEach((el) => {
+        el.addEventListener("pointerdown", () => {
+          el.classList.remove("jelly-squish");
+          void el.offsetWidth;
+          el.classList.add("jelly-squish");
+        });
+      });
+
+      function spawnSwipeSpark(x, y) {
+        const spark = document.createElement("span");
+        spark.className = "swipe-spark";
+        spark.style.left = `${x}px`;
+        spark.style.top = `${y}px`;
+        document.body.appendChild(spark);
+        setTimeout(() => spark.remove(), 680);
+      }
+
+      /* =========================================================
+         3. SWIPE-TRIGGERED GLOBAL MOTION & ELASTIC SCROLL PHYSICS
+      ========================================================= */
+      const mainEl = document.querySelector("main");
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let lastScrollY = window.scrollY;
+      let scrollBounceTimer = null;
+
+      // Scroll-velocity jelly stretch on cards & sections
+      window.addEventListener("scroll", () => {
+        const nowY = window.scrollY;
+        const delta = nowY - lastScrollY;
+        lastScrollY = nowY;
+        const clampedSkew = Math.max(-2.6, Math.min(2.6, delta * 0.045));
+        const clampedStretch = 1 + Math.min(0.028, Math.abs(delta) * 0.00055);
+        mainEl.style.transform = `skewY(${clampedSkew}deg) scaleY(${clampedStretch})`;
+
+        clearTimeout(scrollBounceTimer);
+        scrollBounceTimer = setTimeout(() => {
+          mainEl.style.transform = "skewY(0deg) scaleY(1)";
+        }, 120);
+      }, { passive: true });
+
+      // Global touch swipe burst + jelly reaction
+      let lastSparkTime = 0;
+      window.addEventListener("touchstart", (e) => {
+        if (!e.touches[0]) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      window.addEventListener("touchmove", (e) => {
+        if (!e.touches[0]) return;
+        const now = Date.now();
+        if (now - lastSparkTime > 70) {
+          spawnSwipeSpark(e.touches[0].clientX, e.touches[0].clientY);
+          lastSparkTime = now;
+        }
+      }, { passive: true });
+
+      window.addEventListener("touchend", (e) => {
+        if (!e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dy) > 70 && Math.abs(dy) > Math.abs(dx)) {
+          document.querySelectorAll(".jelly-card.in-view").forEach((card) => {
+            card.classList.remove("jelly-squish");
+            void card.offsetWidth;
+            card.classList.add("jelly-squish");
+          });
+        }
+      }, { passive: true });
+
+      /* =========================================================
+         4. INTERACTIVE SWIPEABLE SKILLS DECK (Touch + Mouse Drag)
+      ========================================================= */
+      const viewport = document.getElementById("skillViewport");
+      const track = document.getElementById("skillTrack");
+      const slides = Array.from(track.children);
+      const dotsWrap = document.getElementById("deckDots");
+      const prevBtn = document.getElementById("prevSlide");
+      const nextBtn = document.getElementById("nextSlide");
+
+      let currentIndex = 0;
+      let isDragging = false;
+      let dragStartX = 0;
+      let dragDeltaX = 0;
+
+      function getMaxIndex() {
+        return window.innerWidth <= 920 ? slides.length - 1 : Math.max(0, slides.length - 2);
+      }
+
+      function buildDots() {
+        dotsWrap.innerHTML = "";
+        const count = getMaxIndex() + 1;
+        for (let i = 0; i < count; i++) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "deck-dot" + (i === currentIndex ? " active" : "");
+          btn.setAttribute("aria-label", `Go to skill slide ${i + 1}`);
+          btn.addEventListener("click", () => goToSlide(i, true));
+          dotsWrap.appendChild(btn);
+        }
+      }
+
+      function updateDeck(animateJelly = false) {
+        const maxIdx = getMaxIndex();
+        currentIndex = Math.max(0, Math.min(currentIndex, maxIdx));
+        const slideWidth = slides[0].getBoundingClientRect().width + 20;
+        track.style.transition = "transform 0.62s cubic-bezier(0.34, 1.56, 0.64, 1)";
+        track.style.transform = `translateX(${-currentIndex * slideWidth}px)`;
+
+        Array.from(dotsWrap.children).forEach((dot, idx) => {
+          dot.classList.toggle("active", idx === currentIndex);
+        });
+
+        if (animateJelly) {
+          slides.forEach((s) => {
+            s.classList.remove("jelly-squish");
+            void s.offsetWidth;
+            s.classList.add("jelly-squish");
+          });
+        }
+      }
+
+      function goToSlide(idx, notify = false) {
+        const maxIdx = getMaxIndex();
+        currentIndex = idx < 0 ? maxIdx : idx > maxIdx ? 0 : idx;
+        updateDeck(true);
+        if (notify) showToast(`Swiped to Skill Card ${currentIndex + 1}`);
+      }
+
+      prevBtn.addEventListener("click", () => goToSlide(currentIndex - 1, true));
+      nextBtn.addEventListener("click", () => goToSlide(currentIndex + 1, true));
+
+      // Pointer drag/swipe on deck
+      viewport.addEventListener("pointerdown", (e) => {
+        isDragging = true;
+        dragStartX = e.clientX;
+        dragDeltaX = 0;
+        track.style.transition = "none";
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        if (!isDragging) return;
+        dragDeltaX = e.clientX - dragStartX;
+        const slideWidth = slides[0].getBoundingClientRect().width + 20;
+        const base = -currentIndex * slideWidth;
+        track.style.transform = `translateX(${base + dragDeltaX}px) skewX(${Math.max(-6, Math.min(6, dragDeltaX * 0.03))}deg)`;
+      });
+
+      window.addEventListener("pointerup", () => {
+        if (!isDragging) return;
+        isDragging = false;
+        if (dragDeltaX < -55) {
+          goToSlide(currentIndex + 1, true);
+        } else if (dragDeltaX > 55) {
+          goToSlide(currentIndex - 1, true);
+        } else {
+          updateDeck(false);
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        buildDots();
+        updateDeck(false);
+      });
+
+      buildDots();
+      updateDeck(false);
+
+      /* =========================================================
+         5. INTERSECTION OBSERVER — JELLY POP-IN REVEAL
+      ========================================================= */
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view");
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+
+      document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+    })();
+  </script>
+</body>
+</html>
